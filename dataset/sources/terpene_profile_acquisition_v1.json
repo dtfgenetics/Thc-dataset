@@ -1,0 +1,107 @@
+{
+  "schema_version": "thc-terpene-acquisition-manifest-v1",
+  "reviewed_on": "2026-12-14",
+  "sources": [
+    {
+      "source_id": "smith2022_phytochemical_diversity",
+      "title": "The phytochemical diversity of commercial Cannabis in the United States",
+      "authors": [
+        "Christiana J. Smith",
+        "Daniela Vergara",
+        "Brian Keegan",
+        "Nick Jikomes"
+      ],
+      "publication_date": "2022-05-19",
+      "doi": "10.1371/journal.pone.0267498",
+      "publication_url": "https://doi.org/10.1371/journal.pone.0267498",
+      "repository_url": "https://github.com/cjsmith015/phytochemical-diversity-cannabis",
+      "repository_license": "CC0-1.0",
+      "article_license": "CC-BY",
+      "rights_status": "cleaned dataset repository license verified; review exact downloaded artifacts before redistribution; raw laboratory data requires consent",
+      "source_type": "peer-reviewed study with cleaned sample dataset",
+      "collection_period": {
+        "start": "2013-12",
+        "end": "2021-01"
+      },
+      "matrix": "dried flower",
+      "reported_unit": "% sample weight",
+      "methods": [
+        "GC-FID",
+        "GC-MS"
+      ],
+      "published_counts": {
+        "cleaned_samples": 89923,
+        "terpene_profiles": 42843,
+        "terpene_data_removed": 4234,
+        "reported_cultivar_names": 3087,
+        "by_lab": [
+          {
+            "lab": "CannTest",
+            "state": "AK",
+            "terpene_profiles": 6173
+          },
+          {
+            "lab": "ChemHistory",
+            "state": "OR",
+            "terpene_profiles": 11720
+          },
+          {
+            "lab": "Confidence Analytics",
+            "state": "WA",
+            "terpene_profiles": 11070
+          },
+          {
+            "lab": "Modern Canna Science",
+            "state": "FL",
+            "terpene_profiles": 695
+          },
+          {
+            "lab": "PSI Labs",
+            "state": "MI",
+            "terpene_profiles": 5268
+          },
+          {
+            "lab": "SC Labs",
+            "state": "CA",
+            "terpene_profiles": 7917
+          }
+        ]
+      },
+      "counts_reference": "Table 3 and Data processing section",
+      "limitations": [
+        "Reported cultivar names do not establish genetic identity.",
+        "Some laboratories report summed ocimene or nerolidol instead of individual isomers.",
+        "Original raw lab records and some lab-specific figure data are not included in the public cleaned dataset.",
+        "Study-reported sample counts are not independently imported or validated profile counts."
+      ],
+      "acquisition": {
+        "status": "source_verified_download_pending",
+        "artifact_sha256": null,
+        "source_revision": null,
+        "imported_profiles": 0,
+        "validated_profiles": 0,
+        "publish_eligible": false
+      }
+    },
+    {
+      "source_id": "cannlytics_cannabis_results",
+      "repository_url": "https://github.com/cannlytics/cannabis_results",
+      "dataset_url": "https://huggingface.co/datasets/cannlytics/cannabis_results",
+      "repository_license": "CC-BY-4.0",
+      "rights_status": "attribution and change disclosure required; review artifact-specific rights",
+      "source_type": "compiled public laboratory records",
+      "limitations": [
+        "Total test count is not terpene-profile count.",
+        "Check matrix, measurement basis, analyte identity, source-level rights and overlap with other datasets."
+      ],
+      "acquisition": {
+        "status": "source_verified_download_pending",
+        "artifact_sha256": null,
+        "source_revision": null,
+        "imported_profiles": 0,
+        "validated_profiles": 0,
+        "publish_eligible": false
+      }
+    }
+  ]
+}
