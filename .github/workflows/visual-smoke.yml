@@ -28,7 +28,8 @@ permissions:
 
 jobs:
   visual-smoke:
-    runs-on: ubuntu-latest
+    # The pinned Playwright 1.55 browser build supports Ubuntu 24.04.
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v7
