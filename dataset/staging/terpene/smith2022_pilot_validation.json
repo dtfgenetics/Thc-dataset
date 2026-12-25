@@ -1,0 +1,46 @@
+{
+  "schema_version": "thc-terpene-pilot-validation-v1",
+  "source_id": "smith2022_phytochemical_diversity",
+  "source_url": "https://github.com/cjsmith015/phytochemical-diversity-cannabis/blob/main/data/preproc_lab_data_pub_20220218_nl.csv",
+  "source_git_blob_sha": "740bc4e9ccdbae6bf6152eba3efb5a95b51ae680",
+  "source_line_range": [
+    1,
+    201
+  ],
+  "source_scope": "Author-cleaned public data, first contiguous rows, not a random or representative sample",
+  "unit": "% sample weight as described in publication",
+  "reported_columns": [
+    "tot_ocimene",
+    "camphene",
+    "g_terpinene",
+    "tot_nerolidol_ct",
+    "humulene",
+    "caryophyllene",
+    "limonene",
+    "linalool",
+    "myrcene",
+    "bisabolol",
+    "b_pinene",
+    "a_terpinene",
+    "terpinolene",
+    "a_pinene"
+  ],
+  "records_retrieved": 200,
+  "records_without_terpenes": 3,
+  "structural_pass_profiles": 197,
+  "reported_numeric_cells": 2758,
+  "missing_cells": 0,
+  "reported_zero_cells": 404,
+  "unlabeled_profiles": 52,
+  "flagged_rows": [],
+  "scientifically_validated_profiles": 0,
+  "publish_eligible": false,
+  "limitations": [
+    "Lab identifier and collection date are not present in public file.",
+    "Zero is retained as reported, not interpreted as absence.",
+    "Ocimene and nerolidol are group totals, not individual stereoisomer measurements.",
+    "No original COA, sample-specific detection limits or analytical metadata verified.",
+    "Numeric cells include reported group totals; not counts of independently identified compounds.",
+    "A structural pass is not a scientific validation or a claim of representativeness."
+  ]
+}
