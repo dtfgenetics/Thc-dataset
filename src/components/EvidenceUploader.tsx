@@ -1,5 +1,6 @@
 import { AlertCircle, Camera, Check, FileVideo, ImagePlus, LoaderCircle, Plus, ScanSearch, Trash2 } from 'lucide-react'
 import { useRef, useState } from 'react'
+import { partitionEvidenceUpload } from '../lib/evidence-upload'
 import type { EvidenceFile, EvidenceSlot } from '../types'
 import { ImageDetailEditor } from './ImageDetailEditor'
 
@@ -16,15 +17,27 @@ const extraSlots: Array<{ id: EvidenceSlot; title: string; guidance: string; acc
 
 interface EvidenceUploaderProps {
   evidence: EvidenceFile[]
-  onFiles: (slot: EvidenceSlot, files: FileList) => void
+  onFiles: (slot: EvidenceSlot, files: File[]) => void
   onRemove: (id: string) => void
   onDerivedView: (id: string, file: File | null, transform?: EvidenceFile['analysisTransform']) => void
 }
 
 export function EvidenceUploader({ evidence, onFiles, onRemove, onDerivedView }: EvidenceUploaderProps) {
   const inputRefs = useRef<Partial<Record<EvidenceSlot, HTMLInputElement | null>>>({})
+  const [invalidFiles, setInvalidFiles] = useState<Partial<Record<EvidenceSlot, string>>>({})
   const [editingId, setEditingId] = useState<string>()
   const editing = evidence.find((item) => item.id === editingId)
+
+  const addFiles = (slot: (typeof primarySlots)[number], files: FileList) => {
+    if (!files.length) return
+    const { accepted, rejected } = partitionEvidenceUpload(files, slot.accept)
+    const formats = slot.id === 'video' ? 'MP4, WebM, or MOV' : 'JPEG, PNG, or WebP'
+    setInvalidFiles((current) => ({
+      ...current,
+      [slot.id]: rejected ? `Skipped ${rejected} unsupported ${rejected === 1 ? 'file' : 'files'}. Choose ${formats}.` : undefined,
+    }))
+    if (accepted.length) onFiles(slot.id, accepted)
+  }
 
   const renderSlot = (slot: (typeof primarySlots)[number], compact = false) => {
     const items = evidence.filter((item) => item.slot === slot.id)
@@ -41,7 +54,7 @@ export function EvidenceUploader({ evidence, onFiles, onRemove, onDerivedView }:
           className={`upload-tile ${item ? 'has-file' : ''}`}
           onClick={() => inputRefs.current[slot.id]?.click()}
           onDragOver={(event) => event.preventDefault()}
-          onDrop={(event) => { event.preventDefault(); if (event.dataTransfer.files.length) onFiles(slot.id, event.dataTransfer.files) }}
+          onDrop={(event) => { event.preventDefault(); addFiles(slot, event.dataTransfer.files) }}
           type="button"
         >
           {item ? (
@@ -68,9 +81,14 @@ export function EvidenceUploader({ evidence, onFiles, onRemove, onDerivedView }:
           accept={slot.accept}
           multiple={slot.id === 'close-up'}
           capture={slot.id === 'video' ? undefined : 'environment'}
-          onChange={(event) => event.target.files?.length && onFiles(slot.id, event.target.files)}
+          onChange={(event) => {
+            if (event.currentTarget.files) addFiles(slot, event.currentTarget.files)
+            event.currentTarget.value = ''
+          }}
           hidden
         />
+
+        {invalidFiles[slot.id] ? <p className="quality-notes" role="alert">{invalidFiles[slot.id]}</p> : null}
 
         {items.length ? (
           <div className="evidence-preview-rail" aria-label={`${slot.title} files`}>

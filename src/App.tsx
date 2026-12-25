@@ -89,7 +89,7 @@ export default function App() {
     replaceInvestigation({ ...investigation, plantName, updatedAt: new Date().toISOString() })
   }
 
-  const handleFiles = async (slot: EvidenceSlot, fileList: FileList) => {
+  const handleFiles = async (slot: EvidenceSlot, fileList: File[]) => {
     const files = [...fileList].slice(0, slot === 'close-up' ? 4 : 1)
     const additions = files.map((file) => ({ id: makeId('evidence'), file, previewUrl: URL.createObjectURL(file), slot, quality: 'checking' as const, notes: [] }))
     setReviewed(false)
