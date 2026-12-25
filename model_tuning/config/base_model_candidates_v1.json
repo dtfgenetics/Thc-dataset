@@ -25,7 +25,7 @@
       "repo_id": "Qwen/Qwen3-8B",
       "role": "primary_baseline_and_qlora_candidate",
       "research_status": "pinned_baseline",
-      "evidence_checked_at": "2026-09-07",
+      "evidence_checked_at": "2026-12-24",
       "license": "apache-2.0",
       "license_source": "https://huggingface.co/Qwen/Qwen3-8B",
       "gated": false,
@@ -49,14 +49,14 @@
       },
       "benchmark_eligible": true,
       "training_eligible": true,
-      "notes": "Existing pinned Grow Doc starter contract. Training eligibility means configuration eligibility only; no run is implied."
+      "notes": "Existing pinned Grow Doc starter contract. Training eligibility means configuration eligibility only; no run is implied. Revalidated 2026-12-24: HF card still apache-2.0/ungated, pinned revision b968826d remains the referenced checkpoint, runtime contract unchanged (transformers>=4.51, vLLM>=0.8.5, SGLang>=0.4.6.post1), prompt contract unchanged (enable_thinking hard/soft switch, no known defects at pinned revision)."
     },
     {
       "id": "qwen3-5-9b-research",
       "repo_id": "Qwen/Qwen3.5-9B",
       "role": "same-class-current-generation_challenger",
       "research_status": "active_research",
-      "evidence_checked_at": "2026-09-07",
+      "evidence_checked_at": "2026-12-24",
       "license": "apache-2.0",
       "license_source": "https://huggingface.co/Qwen/Qwen3.5-9B",
       "gated": false,
@@ -85,14 +85,14 @@
       },
       "benchmark_eligible": false,
       "training_eligible": false,
-      "notes": "Official current-generation 9B challenger. The inspected upstream revision 1045d9897c423faab1b15e4fbb5e40df97a2780f still renders historical assistant think wrappers without requiring non-empty reasoning content. An upstream discussion proposes a fix, but this registry does not assume that proposal is merged into a benchmark-safe revision. Benchmark promotion remains blocked until a defect-free exact revision/template or an explicitly vendored immutable template is verified along with decoding, dependencies, hardware, and frozen heldout/RAG bindings."
+      "notes": "Official current-generation 9B challenger. The inspected upstream revision 1045d9897c423faab1b15e4fbb5e40df97a2780f still renders historical assistant think wrappers without requiring non-empty reasoning content. An upstream discussion proposes a fix, but this registry does not assume that proposal is merged into a benchmark-safe revision. Benchmark promotion remains blocked until a defect-free exact revision/template or an explicitly vendored immutable template is verified along with decoding, dependencies, hardware, and frozen heldout/RAG bindings. Revalidated 2026-12-24: license remains apache-2.0/ungated; runtime remains Transformers/vLLM/SGLang/KTransformers with thinking mode default; empty_historical_think_blocks defect retained as blocking (no verified defect-free revision), benchmark/training eligibility unchanged (false)."
     },
     {
       "id": "qwen3-6-35b-a3b-research",
       "repo_id": "Qwen/Qwen3.6-35B-A3B",
       "role": "sparse_current_generation_quality_challenger",
       "research_status": "active_research",
-      "evidence_checked_at": "2026-09-09",
+      "evidence_checked_at": "2026-12-24",
       "license": "apache-2.0",
       "license_source": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
       "gated": false,
@@ -116,14 +116,14 @@
       },
       "benchmark_eligible": false,
       "training_eligible": false,
-      "notes": "Research-only sparse challenger. Upstream documents Apache-2.0 licensing and multimodal AutoModelForMultimodalLM usage, but Grow Doc must freeze the exact tokenizer/processor/template hashes, deterministic decoding, compatible runtime, hardware envelope, and heldout/RAG bindings before any benchmark eligibility. Upstream benchmark claims are discovery evidence only."
+      "notes": "Research-only sparse challenger. Upstream documents Apache-2.0 licensing and multimodal AutoModelForMultimodalLM usage, but Grow Doc must freeze the exact tokenizer/processor/template hashes, deterministic decoding, compatible runtime, hardware envelope, and heldout/RAG bindings before any benchmark eligibility. Upstream benchmark claims are discovery evidence only. Revalidated 2026-12-24: license remains apache-2.0/ungated; card still documents Transformers/vLLM/SGLang/KTransformers compatibility; no prompt defects recorded; eligibility unchanged (false) pending frozen revision/template/decoding/hardware bindings."
     },
     {
       "id": "qwen3-8-27b-research",
       "repo_id": "Qwen/Qwen3.8-27B",
       "role": "newer_dense_quality_ceiling_challenger",
       "research_status": "active_research",
-      "evidence_checked_at": "2026-09-09",
+      "evidence_checked_at": "2026-12-24",
       "license": "apache-2.0",
       "license_source": "https://huggingface.co/Qwen/Qwen3.8-27B",
       "gated": false,
@@ -151,7 +151,7 @@
       },
       "benchmark_eligible": false,
       "training_eligible": false,
-      "notes": "Research-only dense challenger. The observed upstream revision has a documented historical empty-thinking-wrapper defect under review, so chat-template verification remains blocked. Newer versioning or upstream benchmark scores are not evidence of Grow Doc improvement. It must first freeze an exact defect-free or vendored prompt contract plus deterministic decoding, dependency, hardware, and heldout/RAG bindings, then beat the pinned Qwen3-8B baseline on the same frozen benchmark."
+      "notes": "Research-only dense challenger. The observed upstream revision has a documented historical empty-thinking-wrapper defect under review, so chat-template verification remains blocked. Newer versioning or upstream benchmark scores are not evidence of Grow Doc improvement. It must first freeze an exact defect-free or vendored prompt contract plus deterministic decoding, dependency, hardware, and heldout/RAG bindings, then beat the pinned Qwen3-8B baseline on the same frozen benchmark. Revalidated 2026-12-24: license remains apache-2.0/ungated; flexible thinking control documented; empty_historical_think_blocks defect retained as blocking (no verified defect-free revision), eligibility unchanged (false)."
     },
     {
       "id": "gemma3-12b-it-research",
@@ -189,7 +189,7 @@
       "repo_id": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
       "role": "higher_memory_quality_ceiling_or_teacher",
       "research_status": "active_research",
-      "evidence_checked_at": "2026-09-07",
+      "evidence_checked_at": "2026-12-24",
       "license": "apache-2.0",
       "license_source": "https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506",
       "gated": false,
@@ -213,7 +213,7 @@
       },
       "benchmark_eligible": false,
       "training_eligible": false,
-      "notes": "Research candidate only. Exact revision, tokenizer/template, decoding and hardware/runtime contract must be frozen before benchmark use."
+      "notes": "Research candidate only. Exact revision, tokenizer/template, decoding and hardware/runtime contract must be frozen before benchmark use. Revalidated 2026-12-24: license remains apache-2.0/ungated; runtime remains vLLM>=0.9.1 (mistral tokenizer/config/load format) and transformers, low-temperature guidance unchanged; eligibility unchanged (false) pending frozen revision/template/decoding/hardware bindings."
     }
   ]
 }
